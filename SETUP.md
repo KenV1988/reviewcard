@@ -2,12 +2,15 @@
 
 The product is a folder of plain web pages. No server, no database, no monthly bills.
 
-## 1. Put it online (free, about 2 minutes)
+## 1. Where it lives
 
-1. Go to https://app.netlify.com/drop and create a free account.
-2. Drag the `reviewcard` folder onto the page.
-3. Netlify gives you a web address like `https://something.netlify.app`. That is your live site.
-4. Optional: in Netlify, choose "Domain settings" to rename it or connect your own domain.
+The site is live at **https://kenv1988.github.io/reviewcard/**
+
+It is hosted free by GitHub Pages, from the `gh-pages` branch of the repository `KenV1988/reviewcard`. To change a file yourself:
+
+1. Open https://github.com/KenV1988/reviewcard and switch the branch dropdown from `main` to `gh-pages`.
+2. Open the file, tap the pencil icon, make the change, then tap "Commit changes".
+3. The live site updates in about a minute.
 
 ## 2. Take payments (Stripe)
 
@@ -15,9 +18,9 @@ The product is a folder of plain web pages. No server, no database, no monthly b
 2. In Stripe, create a **Payment Link** for a one-time product, e.g. "ReviewCard print-ready file", €9.
 3. In the Payment Link settings, under "After payment", choose **Don't show confirmation page – redirect customers to your website** and enter:
 
-   `https://YOUR-SITE.netlify.app/?unlock=YOUR-SECRET-WORD`
+   `https://kenv1988.github.io/reviewcard/?unlock=YOUR-SECRET-WORD`
 
-4. Open `index.html` in a text editor (Notepad works). Search for `SETTINGS`. Fill in:
+4. Open `index.html` on GitHub (see step 1). Search for `SETTINGS`. Fill in:
 
    ```
    PAYMENT_LINK: "https://buy.stripe.com/....",   <- your Stripe Payment Link
@@ -25,7 +28,7 @@ The product is a folder of plain web pages. No server, no database, no monthly b
    SUPPORT_EMAIL: "you@yourdomain.com"            <- optional
    ```
 
-5. Save, then drag the folder onto Netlify again (Deploys tab) to update the site.
+5. Commit the change.
 
 ## 3. Test before telling anyone
 
@@ -35,9 +38,8 @@ The product is a folder of plain web pages. No server, no database, no monthly b
 
 ## 4. Fill in your details
 
-1. Open `legal.html` in a text editor and replace every `[PLACEHOLDER]` with your details: date, company name, registry code, address, email, hosting provider (Netlify).
+1. Open `legal.html` on GitHub and replace every `[PLACEHOLDER]` with your details: date, company name, registry code, address, email, hosting provider (GitHub Pages).
 2. If you change the price, change it in three places in `index.html`: `PRICE_LABEL`, the Stripe Payment Link, and `"price":"9"` near the top.
-3. Upload the folder to Netlify again.
 
 ## What is in this folder
 
@@ -50,6 +52,8 @@ The product is a folder of plain web pages. No server, no database, no monthly b
 | `robots.txt` | Tells search engines they may list the site |
 
 ## Good to know
+
+- The repository is public, so anyone can read the files, including the secret word. That adds nothing new: the word is already visible in the page source of any site built this way.
 
 - The unlock is stored in the customer's browser. If they change device, give them the secret word to type under "Already paid?".
 - The unlock check runs in the browser, so a technical person could get around it. At €9, aimed at shop owners, that is an acceptable trade for having no server. If sales grow, move the check to a small server function.
